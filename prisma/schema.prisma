@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  subtitle    String
+  description String
+  tags        String[]
+  imageUrl    String?
+  liveUrl     String?
+  repoUrl     String?
+  accent      String   @default("violet")
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SkillCategory {
+  id    String  @id @default(cuid())
+  name  String  @unique
+  order Int     @default(0)
+  skills Skill[]
+}
+
+model Skill {
+  id         String        @id @default(cuid())
+  name       String
+  subtitle   String?
+  iconUrl    String?
+  order      Int           @default(0)
+  category   SkillCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  categoryId String
+}
+
+model AboutContent {
+  id         String   @id @default("about")
+  heading    String
+  intro      String
+  sections   Json
+  updatedAt  DateTime @updatedAt
+}
+
+model SiteSettings {
+  id           String   @id @default("settings")
+  name         String
+  role         String
+  tagline      String
+  heroSubtitle String
+  location     String?
+  email        String?
+  linkedinUrl  String?
+  githubUrl    String?
+  instagramUrl String?
+  resumeUrl    String?
+  updatedAt    DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
