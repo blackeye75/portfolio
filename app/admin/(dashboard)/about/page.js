@@ -20,7 +20,7 @@ export default async function AdminAboutPage() {
         </p>
       </div>
 
-      <AboutForm defaultValues={about} />
+      <AboutForm key={about?.updatedAt?.toString()} defaultValues={about} />
 
       <div>
         <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold">Tech stack</h2>

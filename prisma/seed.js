@@ -163,12 +163,63 @@ async function main() {
       accent: "rose",
       order: 2,
     },
+    {
+      title: "TaskFlow",
+      subtitle: "Team Task & Sprint Tracker",
+      description:
+        "A Kanban-style task tracker for small teams, with drag-and-drop boards, sprint views, and activity history.",
+      tags: ["React Js", "Node", "MongoDB"],
+      imageUrl: "/collage2.png",
+      accent: "cyan",
+      order: 3,
+    },
+    {
+      title: "MetricLens",
+      subtitle: "Analytics Dashboard",
+      description:
+        "A lightweight analytics dashboard with live charts, saved views, and CSV export for product teams.",
+      tags: ["Next Js", "TypeScript", "PostgreSQL"],
+      imageUrl: "/bg3elem.jpg",
+      accent: "violet",
+      order: 4,
+    },
   ];
 
   for (const p of projects) {
     const existing = await prisma.project.findFirst({ where: { title: p.title } });
     if (!existing) {
       await prisma.project.create({ data: p });
+    }
+  }
+
+  const messages = [
+    {
+      name: "Ava Whitmore",
+      email: "ava.whitmore@example.com",
+      message:
+        "Hi Priyanshu, I came across your JustRent project and really like the UI. We're building a small property-listing MVP and would love to chat about a freelance engagement.",
+      read: false,
+    },
+    {
+      name: "Daniel Kwon",
+      email: "daniel.kwon@example.com",
+      message:
+        "Loved the DBlog project's file handling flow. Are you available for a short contract to help us ship a similar CMS feature over the next few weeks?",
+      read: false,
+    },
+    {
+      name: "Sofia Martins",
+      email: "sofia.martins@example.com",
+      message:
+        "Hey! Following up from LinkedIn — do you have bandwidth this month for a full-stack dashboard build? Budget and timeline are flexible.",
+      read: true,
+    },
+  ];
+
+  for (const m of messages) {
+    const existing = await prisma.contactMessage.findFirst({ where: { email: m.email } });
+    if (!existing) {
+      await prisma.contactMessage.create({ data: m });
     }
   }
 

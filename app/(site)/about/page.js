@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Reveal from "@/components/motion/reveal";
+import ParallaxBlob from "@/components/motion/parallax-blob";
 import SkillBadge from "@/components/skill-badge";
 import { getAbout, getSkillCategories, getSettings } from "@/lib/data";
 
@@ -16,8 +17,11 @@ export default async function AboutPage() {
   const sections = Array.isArray(about?.sections) ? about.sections : [];
 
   return (
-    <section className="container-page py-20">
-      <Reveal className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+    <section className="container-page relative overflow-hidden py-20">
+      <ParallaxBlob className="-top-24 left-1/2 h-80 w-80 -translate-x-[80%] bg-[var(--color-accent)]/20" />
+      <ParallaxBlob className="top-40 right-0 h-72 w-72 translate-x-1/3 bg-[var(--color-accent-2)]/15" strength={80} />
+
+      <Reveal className="relative flex flex-col items-start gap-6 sm:flex-row sm:items-center">
         <Image
           src="/logo.png"
           alt={settings?.name ?? "Priyanshu Raj"}

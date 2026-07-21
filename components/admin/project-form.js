@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import Image from "next/image";
 
 const initialState = { error: null };
 
@@ -8,6 +9,15 @@ const ACCENTS = ["violet", "pink", "rose", "cyan"];
 
 export default function ProjectForm({ action, defaultValues = {}, submitLabel = "Save project" }) {
   const [state, formAction, pending] = useActionState(action, initialState);
+  const [imageUrl, setImageUrl] = useState(defaultValues.imageUrl ?? "");
+  const [filePreview, setFilePreview] = useState(null);
+
+  function handleFileChange(e) {
+    const file = e.target.files?.[0];
+    setFilePreview(file ? URL.createObjectURL(file) : null);
+  }
+
+  const previewSrc = filePreview || imageUrl;
 
   return (
     <form action={formAction} className="glass space-y-5 rounded-2xl p-6">
@@ -105,15 +115,24 @@ export default function ProjectForm({ action, defaultValues = {}, submitLabel = 
         <p className="mb-2 text-xs text-[var(--color-muted)]">
           Upload an image, or paste an image URL below. Uploading replaces the URL field.
         </p>
+
+        {previewSrc && (
+          <div className="relative mb-3 aspect-[16/9] w-full max-w-xs overflow-hidden rounded-lg border border-white/10 bg-white/5">
+            <Image src={previewSrc} alt="Preview" fill unoptimized className="object-cover" />
+          </div>
+        )}
+
         <input
           type="file"
           name="image"
           accept="image/*"
+          onChange={handleFileChange}
           className="block w-full text-sm text-[var(--color-muted)] file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-4 file:py-2 file:text-xs file:font-medium file:text-black"
         />
         <input
           name="imageUrl"
-          defaultValue={defaultValues.imageUrl ?? ""}
+          value={imageUrl}
+          onChange={(e) => setImageUrl(e.target.value)}
           placeholder="/fnj.png or https://..."
           className="mt-3 w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm outline-none focus:border-[var(--color-accent)]"
         />

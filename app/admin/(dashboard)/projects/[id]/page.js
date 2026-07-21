@@ -23,7 +23,7 @@ export default async function EditProjectPage({ params }) {
       </div>
 
       <div className="mt-8">
-        <ProjectForm action={boundUpdate} defaultValues={project} submitLabel="Save changes" />
+        <ProjectForm key={project.id} action={boundUpdate} defaultValues={project} submitLabel="Save changes" />
       </div>
     </div>
   );

@@ -14,7 +14,7 @@ export default async function AdminSettingsPage() {
       </p>
 
       <div className="mt-8">
-        <SettingsForm defaultValues={settings} />
+        <SettingsForm key={settings?.updatedAt?.toString()} defaultValues={settings} />
       </div>
     </div>
   );
