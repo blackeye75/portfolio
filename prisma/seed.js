@@ -223,6 +223,99 @@ async function main() {
     }
   }
 
+  const stats = [
+    { label: "Years of experience", value: "2+", order: 0 },
+    { label: "Projects shipped", value: "12+", order: 1 },
+    { label: "Happy clients", value: "8", order: 2 },
+    { label: "Technologies used", value: "25+", order: 3 },
+  ];
+  for (const s of stats) {
+    const existing = await prisma.stat.findFirst({ where: { label: s.label } });
+    if (!existing) await prisma.stat.create({ data: s });
+  }
+
+  const testimonials = [
+    {
+      name: "Rohit Sharma",
+      role: "Founder, EventNest",
+      quote:
+        "Priyanshu took our booking platform from idea to launch in weeks. Fast, communicative, and the UI polish genuinely impressed our users.",
+      order: 0,
+    },
+    {
+      name: "Meera Iyer",
+      role: "Product Lead, Finlytics",
+      quote:
+        "Rare mix of design sense and engineering depth. He owned the whole stack and every handoff was smooth and on time.",
+      order: 1,
+    },
+    {
+      name: "Arjun Patel",
+      role: "CTO, RentEasy",
+      quote:
+        "Our marketplace's performance and conversion improved noticeably after his rebuild. Would happily work together again.",
+      order: 2,
+    },
+  ];
+  for (const t of testimonials) {
+    const existing = await prisma.testimonial.findFirst({ where: { name: t.name } });
+    if (!existing) await prisma.testimonial.create({ data: t });
+  }
+
+  const experiences = [
+    {
+      role: "Freelance Full-Stack Developer",
+      company: "Self-employed",
+      period: "2024 — Present",
+      description:
+        "Building and shipping full-stack web products for clients — MERN stack, Next.js, and cloud media pipelines — from first wireframe to production deploy.",
+      order: 0,
+    },
+    {
+      role: "Full-Stack Developer",
+      company: "Function Junction",
+      period: "2023 — 2024",
+      description:
+        "Built an event management booking platform end to end: browsing, slot booking, dashboards, and an admin workflow on React + Appwrite.",
+      order: 1,
+    },
+    {
+      role: "Web Developer (Projects & Training)",
+      company: "Personal projects",
+      period: "2022 — 2023",
+      description:
+        "Learned by shipping: blog platforms, property marketplaces, and countless UI experiments across React, Node, and MongoDB.",
+      order: 2,
+    },
+  ];
+  for (const e of experiences) {
+    const existing = await prisma.experience.findFirst({ where: { role: e.role, company: e.company } });
+    if (!existing) await prisma.experience.create({ data: e });
+  }
+
+  const galleryPool = [
+    "/fnj.png",
+    "/dblog.png",
+    "/justrent.png",
+    "/collage2.png",
+    "/bg2.jpg",
+    "/bg3elem.jpg",
+    "/workbg.jpg",
+    "/logo.png",
+  ];
+  const existingGallery = await prisma.galleryImage.count();
+  if (existingGallery === 0) {
+    for (let i = 0; i < 16; i++) {
+      await prisma.galleryImage.create({
+        data: {
+          imageUrl: galleryPool[i % galleryPool.length],
+          alt: `Gallery image ${i + 1}`,
+          order: i,
+        },
+      });
+    }
+  }
+
   console.log("Seed complete.");
 }
 

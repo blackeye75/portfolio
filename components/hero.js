@@ -14,10 +14,15 @@ export default function Hero({ settings }) {
     offset: ["start start", "end start"],
   });
 
-  const blobY1 = useTransform(scrollYProgress, [0, 1], [0, 200]);
-  const blobY2 = useTransform(scrollYProgress, [0, 1], [0, -160]);
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.15]);
+  const blobY1 = useTransform(scrollYProgress, [0, 1], [0, 480]);
+  const blobX1 = useTransform(scrollYProgress, [0, 1], [0, -180]);
+  const blobY2 = useTransform(scrollYProgress, [0, 1], [0, -420]);
+  const blobX2 = useTransform(scrollYProgress, [0, 1], [0, 220]);
+  const blobScale = useTransform(scrollYProgress, [0, 1], [1, 1.6]);
+  const contentY = useTransform(scrollYProgress, [0, 0.9], [0, 260]);
+  const contentScale = useTransform(scrollYProgress, [0, 0.9], [1, 0.92]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const gridY = useTransform(scrollYProgress, [0, 1], [0, 140]);
 
   const name = settings?.name ?? "Priyanshu Raj";
   const tagline = settings?.tagline ?? "Software Developer";
@@ -31,24 +36,26 @@ export default function Hero({ settings }) {
       ref={sectionRef}
       className="relative flex min-h-[calc(100vh-6rem)] flex-col items-center justify-center overflow-hidden px-4 pt-16 pb-10 text-center"
     >
-      <div className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_60%,transparent_100%)]" />
+      <motion.div
+        style={{ y: gridY }}
+        className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_60%,transparent_100%)]"
+      />
 
       <motion.div
         aria-hidden
-        style={{ y: blobY1 }}
+        style={{ y: blobY1, x: blobX1, scale: blobScale }}
         className="pointer-events-none absolute -top-32 left-1/2 h-[28rem] w-[28rem] -translate-x-[70%] rounded-full bg-[var(--color-accent)]/25 blur-[110px]"
-        animate={{ x: [0, 40, 0] }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
         aria-hidden
-        style={{ y: blobY2 }}
+        style={{ y: blobY2, x: blobX2, scale: blobScale }}
         className="pointer-events-none absolute -top-20 left-1/2 h-[24rem] w-[24rem] translate-x-[10%] rounded-full bg-[var(--color-accent-2)]/20 blur-[110px]"
-        animate={{ x: [0, -30, 0] }}
-        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="relative flex flex-col items-center">
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity, scale: contentScale }}
+        className="relative flex flex-col items-center"
+      >
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

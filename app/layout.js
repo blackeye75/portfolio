@@ -21,7 +21,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en">
       <body className={`${spaceGrotesk.variable} ${manrope.variable} antialiased bg-[#07070c] text-[#f3f3f6]`}>
         {children}
       </body>

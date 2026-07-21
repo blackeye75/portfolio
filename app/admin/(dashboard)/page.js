@@ -4,18 +4,23 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboard() {
-  const [projectCount, skillCount, unreadCount, messageCount] = await Promise.all([
-    prisma.project.count(),
-    prisma.skill.count(),
-    prisma.contactMessage.count({ where: { read: false } }),
-    prisma.contactMessage.count(),
-  ]);
+  const [projectCount, skillCount, unreadCount, testimonialCount, experienceCount, galleryCount] =
+    await Promise.all([
+      prisma.project.count(),
+      prisma.skill.count(),
+      prisma.contactMessage.count({ where: { read: false } }),
+      prisma.testimonial.count(),
+      prisma.experience.count(),
+      prisma.galleryImage.count(),
+    ]);
 
   const cards = [
     { label: "Projects", value: projectCount, href: "/admin/projects" },
     { label: "Skills listed", value: skillCount, href: "/admin/about" },
     { label: "Unread messages", value: unreadCount, href: "/admin/messages" },
-    { label: "Total messages", value: messageCount, href: "/admin/messages" },
+    { label: "Testimonials", value: testimonialCount, href: "/admin/testimonials" },
+    { label: "Experience entries", value: experienceCount, href: "/admin/experience" },
+    { label: "Gallery images", value: galleryCount, href: "/admin/gallery" },
   ];
 
   return (

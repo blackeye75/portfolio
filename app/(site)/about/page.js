@@ -2,16 +2,18 @@ import Image from "next/image";
 import Reveal from "@/components/motion/reveal";
 import ParallaxBlob from "@/components/motion/parallax-blob";
 import SkillBadge from "@/components/skill-badge";
-import { getAbout, getSkillCategories, getSettings } from "@/lib/data";
+import ExperienceTimeline from "@/components/experience-timeline";
+import { getAbout, getSkillCategories, getSettings, getExperiences } from "@/lib/data";
 
 export const metadata = { title: "About — Priyanshu Raj" };
 export const dynamic = "force-dynamic";
 
 export default async function AboutPage() {
-  const [about, categories, settings] = await Promise.all([
+  const [about, categories, settings, experiences] = await Promise.all([
     getAbout(),
     getSkillCategories(),
     getSettings(),
+    getExperiences(),
   ]);
 
   const sections = Array.isArray(about?.sections) ? about.sections : [];
@@ -51,6 +53,8 @@ export default async function AboutPage() {
           ))}
         </div>
       )}
+
+      <ExperienceTimeline experiences={experiences} />
 
       <div className="mt-20">
         <Reveal>

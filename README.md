@@ -58,6 +58,8 @@ Log in at `/admin/login` with `ADMIN_PASSWORD`. From the dashboard you can:
 
 - Add, edit, delete, and reorder **projects** (with image upload or URL)
 - Edit the **About page** bio, philosophy sections, and tech stack
+- Manage the **experience timeline** shown on the About page
+- Manage home-page **stats**, **testimonials**, and the scroll **gallery** images
 - Edit **site settings** — name, tagline, hero text, socials, resume link
 - Read and manage **contact form submissions**
 

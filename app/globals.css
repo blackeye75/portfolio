@@ -25,10 +25,6 @@
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   background: var(--color-bg);
   color: var(--color-text);
@@ -86,6 +82,17 @@ h4 {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.scatter-item {
+  grid-row: var(--r);
+  grid-column: var(--c-sm);
+}
+
+@media (min-width: 768px) {
+  .scatter-item {
+    grid-column: var(--c-md);
+  }
 }
 
 @keyframes marquee {

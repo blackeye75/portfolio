@@ -2,16 +2,29 @@ import Link from "next/link";
 import Hero from "@/components/hero";
 import MarqueeSkills from "@/components/marquee-skills";
 import ProjectCard from "@/components/project-card";
+import StatsRow from "@/components/stats-row";
+import Testimonials from "@/components/testimonials";
+import GalleryScatter from "@/components/gallery-scatter";
 import Reveal from "@/components/motion/reveal";
-import { getSettings, getSkillCategories, getProjects } from "@/lib/data";
+import {
+  getSettings,
+  getSkillCategories,
+  getProjects,
+  getStats,
+  getTestimonials,
+  getGalleryImages,
+} from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [settings, categories, projects] = await Promise.all([
+  const [settings, categories, projects, stats, testimonials, galleryImages] = await Promise.all([
     getSettings(),
     getSkillCategories(),
     getProjects(),
+    getStats(),
+    getTestimonials(),
+    getGalleryImages(),
   ]);
 
   const featured = projects.slice(0, 3);
@@ -21,6 +34,8 @@ export default async function HomePage() {
       <Hero settings={settings} />
 
       <MarqueeSkills categories={categories} />
+
+      <StatsRow stats={stats} />
 
       <section className="container-page py-24">
         <Reveal className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
@@ -44,6 +59,10 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      <GalleryScatter images={galleryImages} title={settings?.name ?? "Priyanshu Raj"} />
+
+      <Testimonials testimonials={testimonials} />
 
       <section className="container-page pb-28">
         <Reveal className="glass flex flex-col items-center gap-6 rounded-3xl px-6 py-14 text-center sm:px-16">

@@ -2,13 +2,28 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { HiOutlineHome, HiOutlineRectangleStack, HiOutlineUser, HiOutlineCog6Tooth, HiOutlineEnvelope, HiOutlineArrowRightOnRectangle } from "react-icons/hi2";
+import {
+  HiOutlineHome,
+  HiOutlineRectangleStack,
+  HiOutlineUser,
+  HiOutlineCog6Tooth,
+  HiOutlineEnvelope,
+  HiOutlineArrowRightOnRectangle,
+  HiOutlineChartBar,
+  HiOutlineChatBubbleLeftRight,
+  HiOutlineBriefcase,
+  HiOutlinePhoto,
+} from "react-icons/hi2";
 import { logout } from "@/lib/actions/auth";
 
 const LINKS = [
   { href: "/admin", label: "Dashboard", icon: HiOutlineHome },
   { href: "/admin/projects", label: "Projects", icon: HiOutlineRectangleStack },
   { href: "/admin/about", label: "About & skills", icon: HiOutlineUser },
+  { href: "/admin/experience", label: "Experience", icon: HiOutlineBriefcase },
+  { href: "/admin/stats", label: "Stats", icon: HiOutlineChartBar },
+  { href: "/admin/testimonials", label: "Testimonials", icon: HiOutlineChatBubbleLeftRight },
+  { href: "/admin/gallery", label: "Gallery", icon: HiOutlinePhoto },
   { href: "/admin/messages", label: "Messages", icon: HiOutlineEnvelope },
   { href: "/admin/settings", label: "Site settings", icon: HiOutlineCog6Tooth },
 ];

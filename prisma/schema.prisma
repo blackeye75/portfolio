@@ -71,3 +71,35 @@ model ContactMessage {
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
 }
+
+model Stat {
+  id    String @id @default(cuid())
+  label String
+  value String
+  order Int    @default(0)
+}
+
+model Testimonial {
+  id        String  @id @default(cuid())
+  name      String
+  role      String
+  quote     String
+  avatarUrl String?
+  order     Int     @default(0)
+}
+
+model Experience {
+  id          String  @id @default(cuid())
+  role        String
+  company     String
+  period      String
+  description String
+  order       Int     @default(0)
+}
+
+model GalleryImage {
+  id       String  @id @default(cuid())
+  imageUrl String
+  alt      String?
+  order    Int     @default(0)
+}
