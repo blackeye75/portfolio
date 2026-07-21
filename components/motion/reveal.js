@@ -8,9 +8,11 @@ export default function Reveal({
   y = 24,
   duration = 0.6,
   className,
-  as: Tag = motion.div,
+  as = "div",
   once = true,
 }) {
+  const Tag = motion[as] ?? motion.div;
+
   return (
     <Tag
       initial={{ opacity: 0, y }}

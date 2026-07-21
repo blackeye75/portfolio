@@ -34,6 +34,7 @@ export default function NavBar({ settings }) {
             alt="Logo"
             width={40}
             height={40}
+            priority
             className="h-10 w-10 rounded-full border border-white/15 object-cover"
           />
           <div className="leading-tight">

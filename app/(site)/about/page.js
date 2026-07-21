@@ -27,6 +27,7 @@ export default async function AboutPage() {
           alt={settings?.name ?? "Priyanshu Raj"}
           width={96}
           height={96}
+          priority
           className="h-20 w-20 rounded-full border-2 border-[var(--color-accent)] object-cover sm:h-24 sm:w-24"
         />
         <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold uppercase leading-tight sm:text-5xl">

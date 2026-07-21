@@ -33,6 +33,7 @@ export default function ProjectCard({ project, index = 0 }) {
             alt={project.title}
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
+            priority={index === 0}
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
