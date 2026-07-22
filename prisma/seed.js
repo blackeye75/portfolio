@@ -1,6 +1,11 @@
-import { PrismaClient } from "@prisma/client";
+// Load .env before importing the shared client (which reads DATABASE_URL
+// at import time). loadEnvFile is available on Node 20.12+; fall back
+// silently if the file doesn't exist (e.g. env vars set another way).
+try {
+  process.loadEnvFile();
+} catch {}
 
-const prisma = new PrismaClient();
+const { prisma } = await import("../lib/prisma.js");
 
 async function main() {
   await prisma.siteSettings.upsert({
