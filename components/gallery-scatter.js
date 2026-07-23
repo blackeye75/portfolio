@@ -64,7 +64,7 @@ function GalleryItem({ image, index }) {
           alt={image.alt ?? ""}
           width={300}
           height={400}
-          className="w-full rounded-lg object-cover shadow-lg shadow-black/40"
+          className="w-full h-[30vh] rounded-lg object-cover shadow-lg shadow-black/40"
         />
       </motion.div>
     </motion.div>
@@ -77,12 +77,12 @@ export default function GalleryScatter({ images, title = "Priyanshu Raj" }) {
   return (
     <section className="relative overflow-x-clip">
       <div className="pointer-events-none sticky top-0 z-10 flex h-screen items-center justify-center px-4">
-        <h2 className="text-gradient text-center font-[family-name:var(--font-display)] text-5xl font-bold tracking-tight sm:text-7xl lg:text-9xl">
+        <h2 className="text-gradient text-center mask-radial-from-neutral-900 text-5xl font-light text-5xl font-bold tracking-tight sm:text-7xl lg:text-9xl">
           {title}
         </h2>
       </div>
 
-      <div className="-mt-[100vh] grid grid-cols-4 gap-2 p-8 [grid-auto-rows:minmax(32vh,auto)] md:grid-cols-8 md:[grid-auto-rows:minmax(48vh,auto)]">
+      <div className="-mt-[100vh] grid grid-cols-4 gap-2 p-20 [grid-auto-rows:minmax(32vh,auto)] md:grid-cols-8 md:[grid-auto-rows:minmax(48vh,auto)]">
         {images.map((image, i) => (
           <GalleryItem key={image.id} image={image} index={i} />
         ))}

@@ -60,7 +60,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <GalleryScatter images={galleryImages} title={settings?.name ?? "Priyanshu Raj"} />
+      {/* <GalleryScatter images={galleryImages} title={settings?.name ?? "Priyanshu Raj"} /> */}
+      <GalleryScatter images={galleryImages} title={ "Darkroom Engineer"} />
 
       <Testimonials testimonials={testimonials} />
 
